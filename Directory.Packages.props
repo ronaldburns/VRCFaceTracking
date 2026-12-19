@@ -25,5 +25,6 @@
     <PackageVersion Include="System.Private.Uri" Version="4.3.2" />
     <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
     <PackageVersion Include="Velopack" Version="1.2.161" />
+    <PackageVersion Include="VolcanicArts.FastOSC" Version="2.0.0" />
   </ItemGroup>
 </Project>
