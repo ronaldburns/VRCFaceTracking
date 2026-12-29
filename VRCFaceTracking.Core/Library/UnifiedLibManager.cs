@@ -61,8 +61,10 @@ public partial class UnifiedLibManager : ILibManager
         _trackingSourcesLoad = localSettingsService.Load(_trackingSources);
 
         LoadedModulesMetadata = new ObservableCollection<ModuleMetadataInternal>();
-        // Next to the app rather than in the working directory, which is somewhere else when the updater restarts the app
-        _sandboxProcessPath = Path.Combine(AppContext.BaseDirectory, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "VRCFaceTracking.ModuleProcess.exe" : "VRCFaceTracking.ModuleProcess");
+        var sandboxProcessName = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+            ? "VRCFaceTracking.ModuleProcess.exe"
+            : "VRCFaceTracking.ModuleProcess";
+        _sandboxProcessPath = Path.Combine(AppContext.BaseDirectory, sandboxProcessName);
         if ( !File.Exists(_sandboxProcessPath) )
         {
             // @TODO: Better error handling
